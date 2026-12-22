@@ -1,0 +1,7 @@
+# Never commit secrets or junk
+key.txt
+*.key
+.env
+__pycache__/
+*.pyc
+*.zip
