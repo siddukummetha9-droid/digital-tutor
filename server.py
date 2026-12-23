@@ -7,17 +7,21 @@ Run:  pip install -r requirements.txt
       set ANTHROPIC_API_KEY=...   (Linux: export ANTHROPIC_API_KEY=...)
       python server.py            -> http://localhost:8080
 """
+import html
 import json
 import os
+import re
 import threading
 import time
+import urllib.parse
+import urllib.request
 from collections import defaultdict, deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import anthropic
 
-MODEL = os.environ.get("TUTOR_MODEL", "claude-opus-5-5")
+MODEL = os.environ.get("TUTOR_MODEL", "claude-haiku-5-5")  # fastest model for live spoken chat
 CHAT_EFFORT = os.environ.get("TUTOR_CHAT_EFFORT", "low")  # short spoken turns: keep latency low
 PORT = int(os.environ.get("PORT", "8080"))
 RATE = int(os.environ.get("TUTOR_RATE_PER_10MIN", "40"))  # requests per visitor IP per 10 minutes
@@ -66,6 +70,89 @@ def clean_msgs(raw):
     while msgs and msgs[0]["role"] != "user":
         msgs.pop(0)
     return msgs
+
+
+# ---------------------------------------------------------------- link reading
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/122.0 Safari/537.36")
+
+
+def http_get(url, timeout=15, maxbytes=3_000_000):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read(maxbytes)
+
+
+def yt_id(url):
+    u = urllib.parse.urlparse(url)
+    host = u.netloc.lower()
+    if "youtu.be" in host:
+        return (u.path.lstrip("/").split("/") or [""])[0] or None
+    if "youtube.com" in host:
+        qs = urllib.parse.parse_qs(u.query)
+        if qs.get("v"):
+            return qs["v"][0]
+        m = re.search(r"/(?:shorts|embed|live)/([A-Za-z0-9_-]{6,})", u.path)
+        if m:
+            return m.group(1)
+    return None
+
+
+def _yt_field(page, key):
+    m = re.search(r'"' + key + r'":"((?:[^"\\]|\\.)*)"', page, re.S)
+    if not m:
+        return ""
+    try:
+        return json.loads('"' + m.group(1) + '"')
+    except Exception:
+        return ""
+
+
+def yt_captions(page):
+    """Return the spoken transcript if YouTube still serves its caption track, else ''.
+    (YouTube increasingly gates the timedtext endpoint, so this often comes back empty.)"""
+    m = re.search(r'"captionTracks":(\[.*?\])', page, re.S)
+    if not m:
+        return ""
+    try:
+        tracks = json.loads(m.group(1))
+    except Exception:
+        return ""
+    track = next((t for t in tracks if str(t.get("languageCode", "")).startswith("en")), None) \
+        or (tracks[0] if tracks else None)
+    base = track and track.get("baseUrl")
+    if not base:
+        return ""
+    try:
+        cap = http_get(html.unescape(base)).decode("utf-8", "replace")
+    except Exception:
+        return ""
+    parts = re.findall(r"<text[^>]*>(.*?)</text>", cap, re.S)
+    lines = [html.unescape(re.sub(r"<[^>]+>", "", p)).replace("\n", " ").strip() for p in parts]
+    return " ".join(l for l in lines if l).strip()
+
+
+def yt_extract(url):
+    """Returns (title, text, has_captions). text is the transcript when captions are
+    readable, otherwise the video's title + description, otherwise None."""
+    vid = yt_id(url)
+    if not vid:
+        return None, None, False
+    page = http_get("https://www.youtube.com/watch?v=" + vid + "&hl=en&bpctr=9999999999").decode("utf-8", "replace")
+    mt = re.search(r'"videoDetails":\{.*?"title":"((?:[^"\\]|\\.)*)"', page, re.S)
+    title = "this video"
+    if mt:
+        try:
+            title = json.loads('"' + mt.group(1) + '"')
+        except Exception:
+            pass
+    transcript = yt_captions(page)
+    if transcript:
+        return title, transcript[:16000], True
+    desc = _yt_field(page, "shortDescription")
+    if desc:
+        return title, ("Video title: " + title + "\n\nVideo description:\n" + desc)[:16000], False
+    return title, None, False
 
 
 # ---------------------------------------------------------------- rate limit
@@ -140,20 +227,30 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(400, {"error": "Bad request."})
         if not allowed(self.client_ip()):
             return self.send_json(429, {"error": "You are going a bit fast. Please wait a minute and try again."})
-        route = {"/api/chat": self.chat, "/api/quiz": self.quiz, "/api/plan": self.plan}.get(self.path)
+        route = {"/api/chat": self.chat, "/api/quiz": self.quiz,
+                 "/api/plan": self.plan, "/api/learn": self.learn}.get(self.path)
         if not route:
             return self.send_json(404, {"error": "not found"})
         route(data)
 
     # ---- streamed lesson turn (Server-Sent Events)
     def chat(self, data):
-        msgs = clean_msgs(data.get("messages"))
-        if not msgs or msgs[-1]["role"] != "user":
-            return self.send_json(400, {"error": "Nothing to answer."})
-        search = bool(data.get("search"))
-        system = brief(data.get("settings") or {})
-        if data.get("long"):
-            system += "\nFor this answer only, you may go up to 160 words and use a short numbered list."
+        try:
+            msgs = clean_msgs(data.get("messages"))
+            if not msgs or msgs[-1]["role"] != "user":
+                return self.send_json(400, {"error": "Nothing to answer."})
+            search = bool(data.get("search"))
+            fetch = bool(data.get("fetch"))
+            system = brief(data.get("settings") or {})
+            if data.get("long"):
+                system += "\nFor this answer only, you may go up to 160 words and use a short numbered list."
+            if fetch:
+                system += ("\nThe learner shared a web link in their last message. Use the web_fetch tool to read that page, "
+                           "then teach its key ideas in order, grounded in what the page actually says. Keep your spoken turns "
+                           "short; if the page cannot be read or a point is not covered there, say so plainly.")
+        except Exception as err:  # noqa: BLE001 - never let request setup crash the connection
+            print("chat setup error:", repr(err), flush=True)
+            return self.send_json(500, {"error": friendly(err)})
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.send_header("Cache-Control", "no-cache")
@@ -165,8 +262,14 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.flush()
 
         kwargs = dict(model=MODEL, max_tokens=4000, system=system, output_config={"effort": CHAT_EFFORT}, **FALLBACK)
-        if search:
-            kwargs["tools"] = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 3}]
+        tools = []
+        if search or fetch:
+            tools.append({"type": "web_search_20260318", "name": "web_search", "max_uses": 3 if search else 2})
+        if fetch:
+            tools.append({"type": "web_fetch_20250910", "name": "web_fetch", "max_uses": 3,
+                          "citations": {"enabled": True}, "max_content_tokens": 60000})
+        if tools:
+            kwargs["tools"] = tools
         convo = list(msgs)
         sources = []
         try:
@@ -181,6 +284,13 @@ class Handler(BaseHTTPRequestHandler):
                             url = getattr(r, "url", "")
                             if url.startswith("http") and all(s["url"] != url for s in sources):
                                 sources.append({"url": url, "title": getattr(r, "title", "") or url})
+                    elif block.type == "web_fetch_tool_result":
+                        fc = getattr(block, "content", None)
+                        furl = getattr(fc, "url", "") if fc is not None else ""
+                        if isinstance(furl, str) and furl.startswith("http") and all(s["url"] != furl for s in sources):
+                            doc = getattr(fc, "content", None)
+                            ftitle = getattr(doc, "title", "") if doc is not None else ""
+                            sources.append({"url": furl, "title": ftitle or furl})
                 if final.stop_reason == "pause_turn":
                     convo.append({"role": "assistant", "content": final.content})
                     continue
@@ -196,6 +306,25 @@ class Handler(BaseHTTPRequestHandler):
                 emit({"error": friendly(err)})
             except OSError:
                 pass
+
+    # ---- read a link (YouTube transcript here; other pages via the model's web_fetch)
+    def learn(self, data):
+        url = clip(data.get("url"), 300).strip()
+        if not url.lower().startswith(("http://", "https://")):
+            return self.send_json(400, {"error": "Please paste a full link that starts with http."})
+        host = urllib.parse.urlparse(url).netloc.lower()
+        if "youtube.com" in host or "youtu.be" in host:
+            try:
+                title, text, has_caps = yt_extract(url)
+            except Exception as err:  # noqa: BLE001
+                print("learn yt error:", repr(err), flush=True)
+                title, text, has_caps = None, None, False
+            if not text:
+                return self.send_json(502, {"error": "I couldn't read that video (no captions or description I can access). "
+                                                     "Try another video, or paste a Wikipedia or article link instead."})
+            return self.send_json(200, {"kind": "video", "title": title or "this video",
+                                        "text": text, "captions": bool(has_caps)})
+        return self.send_json(200, {"kind": "web"})
 
     # ---- structured JSON calls
     def structured(self, system, prompt, schema, effort="medium"):

@@ -2,57 +2,64 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Digital Tutor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#111114);--ink:light-dark(#15151a,#f3f1e8);--mute:light-dark(#5a5952,#aaa89f);--card:light-dark(#fff,#1b1b20);--line:light-dark(#e7e1cc,#2d2d35);--stage:light-dark(#ffd23f,#25210e);--sink:light-dark(#15151a,#ffe27a);--blue:light-dark(#2448f0,#8aa3ff);--bluebg:light-dark(#e8ecff,#1c2240);--red:light-dark(#c9302c,#ff8a80);--redbg:light-dark(#fde8e6,#3a1d1b);--ok:light-dark(#1d7a46,#6fdc9c);--okbg:light-dark(#e3f5ea,#17301f);--acc:#c99a2e}
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#0d0d10);--ink:light-dark(#1c1b20,#efece3);--mute:light-dark(#6c6a61,#a4a299);--card:light-dark(#fffefb,#16161c);--line:light-dark(#e8e2d3,#272730);--head:#131217;--head-ink:#f1ede2;--gold:light-dark(#a9823a,#d8b35b);--stage:light-dark(#ffd23f,#25210e);--sink:light-dark(#15151a,#ffe27a);--blue:light-dark(#2a4bd6,#8aa3ff);--bluebg:light-dark(#e9edff,#1c2240);--red:light-dark(#b8322e,#ff8a80);--redbg:light-dark(#fbe9e7,#3a1d1b);--ok:light-dark(#1d7a46,#6fdc9c);--okbg:light-dark(#e6f4ec,#17301f);--acc:#a9823a;--sh:0 1px 2px rgba(22,18,10,.05),0 10px 26px -14px rgba(22,18,10,.18);--sh-lg:0 2px 6px rgba(22,18,10,.06),0 30px 60px -28px rgba(22,18,10,.28)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Lexend,Nunito,sans-serif;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,'Times New Roman',serif;line-height:1.08;letter-spacing:-.015em;margin:0;font-weight:600}
+::selection{background:color-mix(in srgb,var(--acc) 28%,transparent)}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
-button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:700;background:var(--ink);color:var(--bg)}
-button.soft{background:var(--card);color:var(--ink);border:2px solid var(--line)}
-button:disabled{opacity:.5;cursor:default}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-input,select,textarea{background:var(--card);border:2px solid var(--line);border-radius:12px;min-height:44px;padding:8px 12px;width:100%}
-label{font-weight:700;font-size:14px;display:grid;gap:4px}
+button,.scard{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background .16s ease}
+button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 20px;font-weight:600;letter-spacing:.01em;background:var(--ink);color:var(--card);box-shadow:var(--sh)}
+button:hover{transform:translateY(-1px)}
+button.soft{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--sh)}
+button:disabled{opacity:.5;cursor:default;box-shadow:none;transform:none}
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:9px 13px;width:100%;box-shadow:var(--sh)}
+input::placeholder,textarea::placeholder{color:var(--mute);opacity:.8}
+label{font-weight:600;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);display:grid;gap:5px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-header{background:var(--stage);color:var(--sink)}
-header .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;padding-block:16px}
-header h1{font-size:clamp(26px,4vw,40px);flex:1 1 220px;align-self:center}
-header h1 small{display:block;font:600 15px Nunito,sans-serif;margin-top:6px;opacity:.85}
+header{background:var(--head);background:linear-gradient(140deg,#1c1a21 0%,#121117 55%,#0e0d12 100%);color:var(--head-ink);box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--gold) 45%,transparent)}
+header .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;padding-block:22px}
+header h1{font-size:clamp(28px,4.2vw,44px);font-weight:600;letter-spacing:-.02em;flex:1 1 220px;align-self:center}
+header h1 small{display:block;font:400 14px/1.5 Inter,sans-serif;margin-top:8px;color:color-mix(in srgb,var(--head-ink) 72%,transparent)}
+header input,header select{background:color-mix(in srgb,#fff 6%,transparent);border-color:color-mix(in srgb,#fff 16%,transparent);color:var(--head-ink);box-shadow:none}
+header input::placeholder{color:color-mix(in srgb,var(--head-ink) 50%,transparent)}
+header select option{color:#111}
 .setup{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:10px;flex:3 1 520px}
-.setup label{color:var(--sink)}
+.setup label{color:color-mix(in srgb,var(--head-ink) 68%,transparent)}
 main.wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;padding-block:20px}
 @media(max-width:820px){main.wrap{grid-template-columns:minmax(0,1fr)}.setup{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.setup label:first-child{grid-column:1/-1}}
 
 /* ---- subject library ---- */
-.library{border-top:2px solid var(--line);background:var(--bg);background:color-mix(in srgb,var(--stage) 9%,var(--bg))}
+.library{border-top:1px solid var(--line);background:var(--bg);background:color-mix(in srgb,var(--acc) 4%,var(--bg))}
 .library .wrap{padding-block:20px;display:grid;gap:14px}
 .libhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
-.libhead h2{font-size:clamp(20px,3vw,28px);letter-spacing:.01em}
+.libhead h2{font-size:clamp(20px,3vw,28px)}
 .libhead .count{color:var(--mute);font-weight:500}
 .libsearch{max-width:300px}
 .chips.cat{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-.chip.cat{flex:0 0 auto;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;min-height:40px}
-.chip.cat.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.libgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:12px;max-height:388px;overflow:auto;padding:10px;border:2px solid var(--line);border-radius:20px;background:var(--card)}
-.scard{display:flex;gap:12px;align-items:center;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px;color:var(--ink);font-weight:400;min-height:68px}
-.scard:hover{border-color:var(--acc)}
-.scard.sel{border-color:var(--acc);background:var(--card);background:color-mix(in srgb,var(--acc) 13%,var(--card))}
-.sbadge2{flex:0 0 auto;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff;font-family:Lexend,sans-serif;font-weight:700;font-size:16px}
+.chip.cat{flex:0 0 auto;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;min-height:40px}
+.chip.cat.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.libgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:12px;max-height:388px;overflow:auto;padding:12px;border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:var(--sh)}
+.scard{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--ink);font-weight:400;min-height:68px;box-shadow:var(--sh)}
+.scard:hover{border-color:color-mix(in srgb,var(--acc) 60%,var(--line));transform:translateY(-2px);box-shadow:var(--sh-lg)}
+.scard.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.sbadge2{flex:0 0 auto;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff;font-family:Inter,sans-serif;font-weight:700;font-size:16px;box-shadow:0 2px 6px -1px rgba(0,0,0,.25)}
 .scard .stext{display:grid;gap:2px;min-width:0}
 .scard .stext b{font-weight:700;font-size:15px;line-height:1.18}
 .scard .stext small{color:var(--mute);font-size:12px}
 .libempty{grid-column:1/-1;color:var(--mute);margin:8px;text-align:center}
 
 /* ---- stage / avatar ---- */
-.stage{background:var(--card);background:color-mix(in srgb,var(--acc) 13%,var(--card));color:var(--ink);border-radius:28px;padding:20px;display:grid;gap:12px;justify-items:center;align-content:start;position:relative}
-.face{width:min(260px,62%);aspect-ratio:1;position:relative}
+.stage{background:var(--card);background:linear-gradient(170deg,color-mix(in srgb,var(--acc) 10%,var(--card)),var(--card));color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:24px 20px;display:grid;gap:12px;justify-items:center;align-content:start;position:relative;scroll-margin-top:12px;box-shadow:var(--sh-lg)}
+.face{width:min(188px,50%);aspect-ratio:1;position:relative}
 #avatar{position:absolute;inset:0}
 .face svg{width:100%;height:100%;position:relative;z-index:1}
 .ring{position:absolute;inset:-6%;border-radius:50%;border:6px solid transparent}
@@ -67,53 +74,87 @@ main.wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20p
 .eye{transform-origin:center;transform-box:fill-box;animation:blink 5s infinite}
 @keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 .who{text-align:center;display:grid;gap:6px;justify-items:center}
-.who .sbadge{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--acc);color:#fff;font-weight:800;font-size:12px;letter-spacing:.05em}
-.who h2{font-size:24px}
-#status{font-weight:700;color:var(--mute);margin:0}
-#caption{background:var(--card);color:var(--ink);border-radius:18px;padding:12px 16px;width:100%;min-height:72px;max-height:180px;overflow:auto;font-size:17px;white-space:pre-wrap}
+.who .sbadge{display:inline-block;padding:4px 13px;border-radius:999px;background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc);font-weight:600;font-size:11px;letter-spacing:.09em;text-transform:uppercase}
+.who h2{font-size:26px}
+#status{font-weight:500;color:var(--mute);margin:0;font-size:14px}
+#caption{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px 16px;width:100%;min-height:72px;max-height:180px;overflow:auto;font-size:16px;line-height:1.6;white-space:pre-wrap}
 .talk{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
-#mic{width:84px;height:84px;border-radius:50%;padding:0;background:var(--acc);color:#fff;display:grid;place-items:center}
-#mic svg{width:36px;height:36px}
+#mic{width:80px;height:80px;border-radius:50%;padding:0;background:var(--acc);background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 88%,#fff),var(--acc));color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px -6px color-mix(in srgb,var(--acc) 70%,transparent)}
+#mic svg{width:34px;height:34px}
 .stage.listening #mic{background:var(--blue);color:#fff}
 .modes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.modes button{background:var(--card);color:var(--ink);border:2px solid var(--acc)}
-.chat{display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--card);border:2px solid var(--line);border-radius:28px;min-height:560px;max-height:78vh;overflow:hidden}
-#log{overflow:auto;padding:18px;display:grid;gap:12px;align-content:start}
+.modes button{background:var(--card);color:var(--ink);border:1px solid color-mix(in srgb,var(--acc) 38%,var(--line))}
+.chat{display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--card);border:1px solid var(--line);border-radius:24px;min-height:560px;max-height:78vh;max-height:78dvh;overflow:hidden;box-shadow:var(--sh-lg)}
+#log{overflow:auto;padding:18px;display:grid;gap:12px;align-content:start;overscroll-behavior:contain}
 .m{max-width:85%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}
-.m.me{justify-self:end;background:var(--ink);color:var(--bg);border-bottom-right-radius:4px}
-.m.tutor{justify-self:start;background:var(--bg);border:2px solid var(--line);border-bottom-left-radius:4px}
+.m.me{justify-self:end;background:var(--ink);color:var(--card);border-bottom-right-radius:5px;box-shadow:var(--sh)}
+.m.tutor{justify-self:start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:5px}
 .m.note{justify-self:center;background:none;color:var(--mute);font-size:14px;text-align:center;max-width:100%}
 .m .src{display:grid;gap:4px;margin-top:8px;font-size:14px}
 .m a{color:var(--blue);font-weight:700}
 .quiz{justify-self:stretch;border:2px solid var(--blue);background:var(--bluebg);border-radius:18px;padding:14px;display:grid;gap:8px}
-.quiz b{font-family:Lexend,sans-serif;font-weight:500}
+.quiz b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:17px}
 .quiz button{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;text-align:start;padding:8px 14px;font-weight:600}
 .quiz button.right{border-color:var(--ok);background:var(--okbg)}
 .quiz button.wrong{border-color:var(--red);background:var(--redbg)}
 .quiz p{margin:0}
-form{display:flex;gap:8px;padding:12px;border-top:2px solid var(--line)}
+form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
 form input{flex:1}
 .hint{font-size:13px;color:var(--mute);text-align:center;margin:0}
-section.band{border-top:2px solid var(--line)}
+section.band{border-top:1px solid var(--line)}
 section.band .wrap{padding-block:28px;display:grid;gap:18px}
 .band h2{font-size:clamp(24px,3vw,32px)}
 .prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px}
 @media(max-width:820px){.prog{grid-template-columns:minmax(0,1fr)}}
-.score{background:var(--stage);color:var(--sink);border-radius:24px;padding:20px}
-.score strong{font:700 64px/1 Lexend,sans-serif;display:block}
-.bar{height:14px;border-radius:9px;background:light-dark(#fff6,#0004);margin-top:12px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--sink);width:0}
+.score{background:linear-gradient(145deg,#1d1b22,#121016);color:#f1ede2;border-radius:20px;padding:24px;box-shadow:var(--sh-lg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 28%,transparent),var(--sh-lg)}
+.score strong{font:600 62px/1 Fraunces,Georgia,serif;letter-spacing:-.02em;display:block;color:var(--gold)}
+.bar{height:12px;border-radius:8px;background:rgba(255,255,255,.1);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 80%,#fff),var(--gold));width:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px}
 .chip.ok{background:var(--okbg);color:var(--ok)}.chip.gap{background:var(--redbg);color:var(--red)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.box{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:10px;align-content:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:10px;align-content:start;box-shadow:var(--sh)}
 .box h3{font-size:18px}
 #recs ol{margin:0;padding-inline-start:20px;display:grid;gap:6px}
 .muted{color:var(--mute);margin:0}
 textarea{min-height:140px;resize:vertical}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #banner{display:none;background:var(--redbg);color:var(--red);font-weight:700;padding:10px 16px;text-align:center}
+#mic.on{box-shadow:0 0 0 5px color-mix(in srgb,var(--blue) 35%,transparent)}
+.stage.listening #mic.on{box-shadow:0 0 0 5px color-mix(in srgb,var(--blue) 55%,transparent)}
+.linkrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.linkrow input{flex:1 1 320px}
+@media(max-width:600px){
+  .wrap{padding:0 12px}
+  header .wrap{padding-block:12px}
+  header h1{font-size:23px;flex-basis:100%}
+  header h1 small{font-size:13px;margin-top:4px}
+  .setup{flex-basis:100%}
+  .library .wrap{padding-block:14px;gap:10px}
+  .libhead h2{font-size:19px}
+  .libsearch{max-width:none;flex:1 1 100%}
+  .libgrid{grid-template-columns:1fr;max-height:none;overflow:visible;padding:8px;gap:8px}
+  .scard{min-height:58px;padding:10px}
+  .sbadge2{width:42px;height:42px;font-size:15px}
+  main.wrap{padding-block:14px;gap:14px}
+  .stage{padding:18px 14px;border-radius:20px;gap:10px}
+  .face{width:min(124px,38%)}
+  .who h2{font-size:22px}
+  #caption{font-size:16px;padding:10px 14px;min-height:56px}
+  #mic{width:72px;height:72px}#mic svg{width:32px;height:32px}
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .modes button{width:100%;padding:0 10px}
+  .modes button:first-child{grid-column:1/-1}
+  .chat{min-height:0;height:72dvh;max-height:72dvh;border-radius:22px}
+  form{padding:10px}
+  section.band .wrap{padding-block:18px;gap:14px}
+  .band h2{font-size:22px}
+  .score{padding:16px}.score strong{font-size:48px}
+  .box{padding:14px}
+  textarea{min-height:110px}
+  .row input,.linkrow input{max-width:none!important;flex:1 1 100%}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -164,7 +205,7 @@ textarea{min-height:140px;resize:vertical}
     <div id="log" aria-live="polite"></div>
     <div>
       <form id="ask"><input id="q" placeholder="Ask a question or answer Lumi…" autocomplete="off"><button id="send">Send</button></form>
-      <p class="hint" id="micHint">Tap the mic, speak, then tap again to send.</p>
+      <p class="hint" id="micHint">Tap the mic and just talk. Lumi listens, replies when you pause, then listens again — tap the mic to stop.</p>
     </div>
   </div>
 </main>
@@ -182,6 +223,15 @@ textarea{min-height:140px;resize:vertical}
 </div></section>
 
 <section class="band"><div class="wrap">
+  <h2>Learn from a link</h2>
+  <p class="muted">Paste a YouTube video, Wikipedia page or article link. Lumi reads it and teaches you what's in it, in your language. (YouTube needs captions.)</p>
+  <div class="linkrow">
+    <input id="url" type="url" inputmode="url" placeholder="https://…  YouTube, Wikipedia or an article" autocomplete="off" aria-label="Link to learn from">
+    <button id="mLearn">Learn from this link</button>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
   <h2>Learn from your own material</h2>
   <p class="muted">Paste notes, a textbook passage or a video transcript, or open a text file. Lumi will teach from it and quiz you on it.</p>
   <textarea id="mat" placeholder="Paste your study material here…"></textarea>
@@ -195,9 +245,10 @@ const LANGS=[['English','en-US'],['Hindi','hi-IN'],['Telugu','te-IN'],['Tamil','
 $('lang').innerHTML=LANGS.map(([n])=>`<option>${n}</option>`).join('');
 const code=()=>(LANGS.find(l=>l[0]===$('lang').value)||LANGS[0])[1];
 const fresh=()=>({log:[],msgs:[],right:0,total:0,good:[],gaps:[],asked:[]});
-let S=fresh(),ctl=null,voiceOn=true,listening=false,rec=null;
+let S=fresh(),ctl=null,voiceOn=true,listening=false,rec=null,talking=false,silenceT=null,pendingSend=false,micStream=null;
 let curSubject=null,libCat='All',libQuery='';
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const CONF_MIN=0.2;  // drop confidently-scored-low segments (background noise/chatter)
 const KEY='digital-tutor-v1',F=['topic','level','lang','mat'];
 
 function banner(t){const b=$('banner');b.textContent=t;b.style.display=t?'block':'none'}
@@ -332,47 +383,92 @@ function render(e){
 function add(e){S.log.push(e);const d=render(e);$('log').append(d);d.scrollIntoView({block:'end'});save();return d}
 function redraw(){$('log').replaceChildren(...S.log.map(render));progress();save()}
 
-/* ---------- voice out (browser voice) ---------- */
+/* ---------- voice out (spoken sentence-by-sentence as the reply streams) ---------- */
 const plain=t=>t.replace(/[*#_`>]+/g,'').replace(/\[(.*?)\]\(.*?\)/g,'$1');
-function stopVoice(){try{speechSynthesis.cancel()}catch{}if($('stage').classList.contains('speaking'))setState('idle')}
-function speak(text){
-  if(!voiceOn||!text||!window.speechSynthesis)return;
-  const lang=code(),voices=speechSynthesis.getVoices(),v=voices.find(v=>v.lang===lang)||voices.find(v=>v.lang.startsWith(lang.slice(0,2)));
-  const parts=plain(text).match(/[^.!?।。？！]+[.!?।。？！]*/g)||[text];
-  parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang=lang;if(v)u.voice=v;u.rate=.98;
-    if(i===0)u.onstart=()=>setState('speaking');
-    if(i===parts.length-1)u.onend=()=>setState('idle');
-    u.onerror=()=>setState('idle');speechSynthesis.speak(u)})}
-if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};
+const synth=window.speechSynthesis;
+let curGen=0,sayQ=[],playing=false,feeding=false,resumeMic=false;
+function pickVoice(lang){const vs=synth?synth.getVoices():[];return vs.find(v=>v.lang===lang)||vs.find(v=>v.lang.startsWith(lang.slice(0,2)))||null}
+function cancelSpeech(){curGen++;sayQ=[];playing=false;feeding=false;try{synth&&synth.cancel()}catch{}}
+function stopVoice(){cancelSpeech();if($('stage').classList.contains('speaking'))setState('idle')}
+function finishSpeech(gen){if(gen!==curGen)return;setState('idle');if(talking&&resumeMic&&!listening)setTimeout(()=>beginRec(),250)}
+function playNext(gen){
+  if(gen!==curGen||playing)return;
+  if(!sayQ.length){if(!feeding)finishSpeech(gen);return}
+  const t=sayQ.shift();playing=true;
+  const u=new SpeechSynthesisUtterance(t),lang=code(),v=pickVoice(lang);
+  u.lang=lang;if(v)u.voice=v;u.rate=1;u.pitch=1;
+  u.onstart=()=>{if(gen===curGen)setState('speaking');keepSpeechAlive()};
+  u.onend=u.onerror=()=>{playing=false;if(gen!==curGen)return;if(sayQ.length)playNext(gen);else if(!feeding)finishSpeech(gen)};
+  try{synth.speak(u)}catch{playing=false}
+}
+function pushSpeech(text){if(!voiceOn||!synth||!text)return;sayQ.push(text);playNext(curGen)}
+function endFeeding(){feeding=false;if(!playing&&!sayQ.length)finishSpeech(curGen)}
+function say(text,relisten){cancelSpeech();resumeMic=!!relisten;
+  if(!voiceOn||!synth||!text){setState('idle');if(talking&&resumeMic&&!listening)setTimeout(()=>beginRec(),250);return}
+  feeding=true;(plain(text).match(/[^.!?।。？！]+[.!?।。？！]*/g)||[text]).forEach(p=>{const c=p.trim();if(c)pushSpeech(c)});endFeeding()}
+if(synth){try{synth.getVoices()}catch{}synth.onvoiceschanged=()=>{}}
+// Mobile browsers block programmatic speech until the user has interacted. Since Lumi speaks
+// after a network reply (not inside the tap), prime the speech engine on the first gesture.
+let speechReady=false;
+function unlockSpeech(){
+  if(speechReady||!synth)return;
+  try{synth.resume();const u=new SpeechSynthesisUtterance('.');u.volume=0;synth.speak(u);speechReady=true}catch{}
+}
+// iOS Safari silently stops speech after ~15s and can drop queued speech; nudge it while it talks.
+let resumeTimer=null;
+function keepSpeechAlive(){
+  if(resumeTimer||!synth)return;
+  resumeTimer=setInterval(()=>{
+    if(synth.speaking||synth.pending){try{synth.resume()}catch{}}
+    else{clearInterval(resumeTimer);resumeTimer=null}
+  },7000);
+}
+function onGesture(){if(synth){try{synth.resume()}catch{}}unlockSpeech()}  // also recovers a stuck iOS engine
+if(synth){['pointerdown','touchend','click','keydown'].forEach(ev=>window.addEventListener(ev,onGesture,{capture:true,passive:true}));}
 
 /* ---------- server calls ---------- */
-async function post(url,body,signal){
-  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal});
-  if(!r.ok){let m='Something went wrong. Please try again.';try{m=(await r.json()).error||m}catch{}throw new Error(m)}
-  return r}
+async function post(url,body,signal,tries=2){
+  for(let a=0;a<tries;a++){
+    try{
+      const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal});
+      if(!r.ok){let m='Something went wrong. Please try again.';try{m=(await r.json()).error||m}catch{}throw new Error(m)}
+      return r;
+    }catch(e){
+      if(signal&&signal.aborted)throw e;
+      if(a<tries-1&&e.name==='TypeError'){await new Promise(r=>setTimeout(r,800));continue}  // connection drop: retry once
+      throw e;
+    }
+  }
+}
+const netMsg=m=>/failed to fetch|networkerror|load failed/i.test(m||'')?'I couldn’t reach the tutor just now — please check your connection and try again.':m;
 function convo(){const out=[];for(const m of S.msgs.slice(-18)){const l=out[out.length-1];if(l&&l.role===m.role)l.content+='\n'+m.content;else out.push({...m})}
   while(out[0]?.role==='assistant')out.shift();return out}
 
-async function ask(text,{show=true,search=false,long=false}={}){
-  ctl?.abort();stopVoice();banner('');
+async function ask(text,{show=true,search=false,long=false,fetch=false}={}){
+  ctl?.abort();cancelSpeech();banner('');
   S.msgs.push({role:'user',content:text});if(show)add({who:'me',text});
   const e={who:'tutor',text:'…'};const el=add(e);setState('thinking');
-  const my=ctl=new AbortController();let full='',src=[];
+  const my=ctl=new AbortController();let full='',src=[],spoken=0;
+  const stream=!search&&!fetch;           // speak live for plain lessons; one-shot for link/source answers
+  feeding=stream;resumeMic=true;          // reopen the mic after a lesson reply (conversation mode)
+  const feed=()=>{const p=full.slice(spoken),m=p.match(/^[\s\S]*[.!?।。？！\n]/);if(m){spoken+=m[0].length;const c=plain(m[0]).trim();if(c)pushSpeech(c)}};
   try{
-    const r=await post('/api/chat',{messages:convo(),settings:settings(),search,long},my.signal);
+    const r=await post('/api/chat',{messages:convo(),settings:settings(),search,long,fetch},my.signal);
     const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
     for(;;){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});
       let i;while((i=buf.indexOf('\n\n'))>=0){const line=buf.slice(0,i);buf=buf.slice(i+2);
         if(!line.startsWith('data: '))continue;const ev=JSON.parse(line.slice(6));
         if(ev.error)throw new Error(ev.error);
-        if(ev.t){full+=ev.t;el.textContent=full;$('caption').textContent=full;el.scrollIntoView({block:'end'})}
+        if(ev.t){full+=ev.t;el.textContent=full;$('caption').textContent=full;el.scrollIntoView({block:'end'});if(stream)feed()}
         if(ev.done)src=ev.sources||[]}}
     if(!full)throw new Error('I lost my train of thought. Please ask again.');
     e.text=full;e.src=src;el.replaceWith(render(e));S.msgs.push({role:'assistant',content:full});save();
-    setState('idle');speak(full)
+    if(stream){const rest=full.slice(spoken),c=plain(rest).trim();if(c)pushSpeech(c);endFeeding()}
+    else{say(full,true)}
   }catch(err){
+    feeding=false;
     if(my.signal.aborted){if(full){e.text=full;S.msgs.push({role:'assistant',content:full});save()}return}
-    e.text=err.message;el.textContent=e.text;S.msgs.pop();save();setState('idle')}
+    e.text=netMsg(err.message);el.textContent=e.text;S.msgs.pop();save();cancelSpeech();setState('idle')}
 }
 
 /* ---------- quiz ---------- */
@@ -382,14 +478,14 @@ async function quiz(){
     const q=await (await post('/api/quiz',{messages:convo(),settings:settings(),asked:S.asked})).json();
     q.question=String(q.question);q.options=q.options.map(String);q.explanation=String(q.explanation||'');q.concept=String(q.concept||'this idea').slice(0,40);
     S.asked.push(q.question);add({who:'quiz',q,picked:null});setState('idle');
-    $('caption').textContent=q.question;speak(q.question+' '+q.options.map((o,i)=>String.fromCharCode(65+i)+'. '+o+'.').join(' '))
+    $('caption').textContent=q.question;say(q.question+' '+q.options.map((o,i)=>String.fromCharCode(65+i)+'. '+o+'.').join(' '),false)
   }catch(err){setState('idle');add({who:'note',text:err.message})}
   $('mQuiz').disabled=false}
 function answer(e,i){
   if(e.picked!=null)return;e.picked=i;const ok=i===e.q.answer,c=e.q.concept;
   S.total++;if(ok){S.right++;if(!S.good.includes(c))S.good.push(c);S.gaps=S.gaps.filter(g=>g!==c)}else if(!S.gaps.includes(c))S.gaps.push(c);
   S.msgs.push({role:'user',content:`[Quiz] "${e.q.question}" I chose "${e.q.options[i]}".`},{role:'assistant',content:(ok?'Correct. ':'Not quite. The answer is "'+e.q.options[e.q.answer]+'". ')+e.q.explanation});
-  redraw();const t=(ok?'Correct! ':'Not quite. ')+e.q.explanation;$('caption').textContent=t;stopVoice();speak(t)}
+  redraw();const t=(ok?'Correct! ':'Not quite. ')+e.q.explanation;$('caption').textContent=t;say(t,false)}
 
 /* ---------- progress ---------- */
 function chips(id,arr,cls,empty){const el=$(id);el.replaceChildren(...(arr.length?arr.map(t=>{const s=document.createElement('span');s.className='chip '+cls;s.textContent=t;return s}):[Object.assign(document.createElement('p'),{className:'muted',textContent:empty})]))}
@@ -407,18 +503,42 @@ async function plan(){
   }catch(err){const p=box.querySelector('p');if(p)p.textContent=err.message}
   btn.disabled=false;btn.textContent='Refresh my study plan'}
 
-/* ---------- voice in (browser speech recognition) ---------- */
+/* ---------- voice in: continuous listen with pause-detection + auto turn-taking ---------- */
 function micHint(t){$('micHint').textContent=t}
 function sendDraft(){const t=$('q').value.trim();if(t){$('q').value='';ask(t)}}
-$('mic').onclick=()=>{
-  if(listening){rec?.stop();return}
-  if(!SR){micHint('Voice input needs Chrome or Edge. Please type instead.');return}
-  stopVoice();ctl?.abort();$('q').value='';
-  rec=new SR();rec.lang=code();rec.interimResults=true;rec.continuous=false;
-  rec.onresult=ev=>{let t='';for(const r of ev.results)t+=r[0].transcript;$('q').value=t.trim()};
-  rec.onerror=ev=>{if(/not-allowed|service-not-allowed/.test(ev.error))micHint('Microphone blocked. Allow it in the address bar, or type instead.');else if(ev.error==='no-speech')micHint('I did not hear anything. Tap the mic and try again.')};
-  rec.onend=()=>{listening=false;setState('idle');sendDraft()};
-  try{rec.start();listening=true;setState('listening');micHint('Listening… stop talking or tap again to send.')}catch{micHint('Voice input is unavailable here. Please type instead.')}};
+function micUI(){$('mic').classList.toggle('on',talking);$('mic').setAttribute('aria-pressed',talking?'true':'false')}
+function armSilence(){clearTimeout(silenceT);silenceT=setTimeout(()=>{if(listening){pendingSend=true;try{rec.stop()}catch{}}},1200)}
+// Open a cleaned-up mic stream so the browser applies echo + noise suppression to the default
+// input the recognizer listens on. Echo cancellation also stops Lumi's own voice being re-heard.
+async function primeMic(){
+  if(micStream||!navigator.mediaDevices?.getUserMedia)return;
+  try{micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
+  catch{micStream=null}
+}
+function stopMicStream(){if(micStream){try{micStream.getTracks().forEach(t=>t.stop())}catch{}micStream=null}}
+function beginRec(){
+  if(!SR){micHint('Voice chat needs Chrome or Edge — please type below.');talking=false;micUI();return}
+  if(listening)return;
+  cancelSpeech();
+  rec=new SR();rec.lang=code();rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;pendingSend=false;rec.heard='';
+  rec.onresult=ev=>{let interim='';
+    for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];
+      if(r.isFinal){const a=r[0],c=typeof a.confidence==='number'?a.confidence:0;
+        if(c===0||c>=CONF_MIN)rec.heard+=a.transcript+' '}  // skip clearly low-confidence noise
+      else interim+=r[0].transcript}
+    const shown=(rec.heard+interim).trim();$('q').value=shown;if(shown)armSilence()};
+  rec.onerror=ev=>{
+    if(/not-allowed|service-not-allowed/.test(ev.error)){micHint('Microphone blocked. Tap the lock icon in the address bar to allow it.');talking=false;micUI();listening=false}};
+  rec.onend=()=>{listening=false;clearTimeout(silenceT);silenceT=null;
+    const t=$('q').value.trim();
+    if(pendingSend&&t){pendingSend=false;$('q').value='';if($('stage').classList.contains('listening'))setState('idle');ask(t);return}
+    if(talking){setTimeout(()=>{if(talking&&!listening)beginRec()},300)}
+    else if($('stage').classList.contains('listening'))setState('idle')};
+  try{rec.start();listening=true;setState('listening');micHint('Listening… I’ll reply when you pause. Tap the mic to stop.')}
+  catch{listening=false;setTimeout(()=>{if(talking&&!listening)beginRec()},350)}}
+function startTalk(){if(talking)return;talking=true;micUI();primeMic().finally(()=>{if(talking)beginRec()})}
+function stopTalk(){talking=false;pendingSend=false;micUI();clearTimeout(silenceT);silenceT=null;if(rec){try{rec.onend=null;rec.stop()}catch{}}listening=false;stopMicStream();if($('stage').classList.contains('listening'))setState('idle')}
+$('mic').onclick=()=>{if(talking)stopTalk();else startTalk()};
 
 /* ---------- buttons ---------- */
 const topicOr=f=>{const t=$('topic').value.trim();if(!t&&!$('mat').value.trim()){$('topic').focus();banner('First choose a subject above, or type what you want to learn.');return}banner('');f(t)};
@@ -430,11 +550,37 @@ $('mSrc').onclick=()=>topicOr(t=>ask(`Recommend 3 to 5 reliable, free places to 
 $('mRec').onclick=plan;
 $('mTeach').onclick=()=>{if(!$('mat').value.trim()){$('mat').focus();return}ask('Teach me the key ideas from my material, one at a time, starting with the most important.')};
 $('mSum').onclick=()=>{if(!$('mat').value.trim()){$('mat').focus();return}ask('Summarise my material in simple words: the 3 to 5 key ideas and how they connect.',{long:true})};
-$('ask').onsubmit=ev=>{ev.preventDefault();if(listening){rec?.stop();return}sendDraft()};
-$('stop').onclick=()=>{ctl?.abort();stopVoice();setState('idle')};
-$('voice').onclick=()=>{voiceOn=!voiceOn;$('voice').textContent='Voice: '+(voiceOn?'on':'off');$('voice').setAttribute('aria-pressed',voiceOn);if(!voiceOn)stopVoice()};
+$('ask').onsubmit=ev=>{ev.preventDefault();if(listening){pendingSend=true;try{rec.stop()}catch{}return}sendDraft()};
+$('stop').onclick=()=>{ctl?.abort();stopVoice();stopTalk();setState('idle')};
+$('voice').onclick=()=>{voiceOn=!voiceOn;$('voice').textContent='Voice: '+(voiceOn?'on':'off');$('voice').setAttribute('aria-pressed',voiceOn);if(!voiceOn){stopVoice();if(talking)stopTalk()}};
+async function learnLink(){
+  const url=$('url').value.trim();
+  if(!url){$('url').focus();return}
+  if(!/^https?:\/\//i.test(url)){banner('Please paste a full link that starts with http.');$('url').focus();return}
+  banner('');const btn=$('mLearn'),old=btn.textContent;btn.disabled=true;btn.textContent='Reading…';
+  try{
+    const r=await (await post('/api/learn',{url})).json();
+    if(r.kind==='video'){
+      $('mat').value=(r.text||'').slice(0,20000);save();
+      if(r.captions){
+        add({who:'note',text:`Loaded the transcript of “${r.title||'the video'}”. Teaching you from it now.`});
+        ask('Teach me the key ideas from this video transcript, one at a time, starting with the most important. Stay within what the transcript actually says.');
+      }else{
+        add({who:'note',text:`I couldn't read the captions for “${r.title||'the video'}”, so I'll teach from its title and description.`});
+        ask('This is a YouTube video’s title and description (its captions weren’t available). Tell me what the video is about, then teach its key ideas one at a time, filling in the essential background so I understand the topic.');
+      }
+    }else{
+      add({who:'note',text:`Reading ${url} …`});
+      ask(`Please read this page and teach me its key ideas so I understand them, one at a time: ${url} — stay within what the page actually says, and tell me if something isn't covered there.`,{fetch:true});
+    }
+    $('stage').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){banner(netMsg(err.message)||'Could not read that link.')}
+  btn.disabled=false;btn.textContent=old;
+}
+$('mLearn').onclick=learnLink;
+$('url').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();learnLink()}});
 $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;try{const t=await f.text();$('mat').value=t.slice(0,20000);save();add({who:'note',text:`Loaded "${f.name}". Tap "Teach me this" to start.`})}catch{add({who:'note',text:'Could not read that file. Try a plain text file.'})}};
-$('clear').onclick=()=>{ctl?.abort();stopVoice();S=fresh();redraw();
+$('clear').onclick=()=>{ctl?.abort();stopVoice();stopTalk();S=fresh();redraw();
   const p=$('recs').querySelector('p');if(p)p.textContent='After a few quiz questions, ask Lumi for a plan.';$('caption').textContent='New session. What shall we learn?';
   add({who:'note',text:'Choose a subject, level and language, then press "Start lesson" or just ask anything.'})};
 F.forEach(i=>$(i).addEventListener('change',save));
@@ -446,7 +592,7 @@ renderCats();
 if(_sel){const s=SUBJECTS.find(x=>x.name===_sel);curSubject=_sel;applyPersona(s?s.cat:null)}else{applyPersona(null)}
 renderLibrary();
 redraw();if(!S.log.length)add({who:'note',text:'Choose a subject, level and language, then press "Start lesson" or just ask anything.'});
-setState('idle');if(!SR)micHint('Type your questions below. Voice input works in Chrome and Edge.');
+setState('idle');micUI();if(!SR){$('mic').disabled=true;micHint('Type your questions — Lumi will still speak her replies aloud. To talk back by voice, use Chrome or Edge on a computer, or Chrome on Android.');}
 }
 </script>
 </body>
